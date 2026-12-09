@@ -39,7 +39,7 @@ export default function WhySection() {
   }, [])
 
   return (
-    <section className="bg-canvas-soft py-16 px-4 sm:px-6">
+    <section id="service" className="bg-canvas-soft py-16 px-4 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Hottrucks 소개</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
@@ -51,7 +51,7 @@ export default function WhySection() {
           한 번에 관리하는 중개 서비스입니다.
         </p>
 
-        <div ref={gridRef} className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div ref={gridRef} className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {features.map((f, i) => (
             <div
               key={f.title}

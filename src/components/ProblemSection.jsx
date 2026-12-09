@@ -92,7 +92,7 @@ export default function ProblemSection() {
   }, [])
 
   return (
-    <section className="bg-canvas-soft py-16 px-4 sm:px-6">
+    <section className="bg-canvas-soft py-16 px-4 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Why Needed</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
@@ -101,7 +101,7 @@ export default function ProblemSection() {
           현실은 녹록지 않습니다
         </h2>
 
-        <div className="mt-10 flex flex-col gap-4">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-4">
           {stages.map((s) => (
             <RevealCard
               key={s.key}

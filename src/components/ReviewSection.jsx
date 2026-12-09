@@ -67,7 +67,7 @@ function ReviewCard({ r }) {
     <div
       ref={ref}
       className={
-        'shrink-0 snap-center w-[78%] sm:w-[62%] transition-all duration-700 ease-out ' +
+        'shrink-0 snap-center w-[78%] sm:w-[62%] lg:w-[32%] xl:w-[24%] transition-all duration-700 ease-out ' +
         (visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8')
       }
     >
@@ -104,7 +104,7 @@ export default function ReviewSection() {
   }
 
   return (
-    <section className="bg-canvas py-16 px-4 sm:px-6 overflow-hidden">
+    <section id="review" className="bg-canvas py-16 px-4 sm:px-6 lg:py-24 overflow-hidden">
       <div className="mx-auto max-w-6xl">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Review</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">

@@ -78,14 +78,19 @@ export default function QuoteForm() {
   }
 
   return (
-    <section id="quote-form" className="bg-canvas-soft py-16 px-4 sm:px-6">
-      <div className="mx-auto max-w-xl">
-        <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Get a Quote</span>
-        <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
-          무료 견적 신청
-        </h2>
+    <section id="quote-form" className="bg-canvas-soft py-16 px-4 sm:px-6 lg:py-24">
+      <div className="mx-auto max-w-xl lg:max-w-6xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div>
+          <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Get a Quote</span>
+          <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
+            무료 견적 신청
+          </h2>
+          <p className="mt-4 text-body text-sm sm:text-base leading-relaxed">
+            행사 정보를 남겨주시면 확인 후 연락드리겠습니다.
+          </p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-3">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-3 lg:mt-0">
           <input
             type="text"
             value={form.region}

@@ -10,6 +10,12 @@ export default function Header() {
         <a href="#top" className="flex items-center gap-2">
           <span className="text-ink font-extrabold tracking-tight text-lg">HOTTRUCKS</span>
         </a>
+        <nav aria-label="주요 메뉴" className="hidden lg:flex items-center gap-8 text-sm font-semibold text-body">
+          <a href="#service" className="hover:text-primary transition-colors">서비스 소개</a>
+          <a href="#process" className="hover:text-primary transition-colors">이용 절차</a>
+          <a href="#menu" className="hover:text-primary transition-colors">메뉴</a>
+          <a href="#review" className="hover:text-primary transition-colors">이용 후기</a>
+        </nav>
         <a
           href="#quote-form"
           onClick={scrollToForm}

@@ -28,14 +28,14 @@ export default function ProcessSection() {
   }, [])
 
   return (
-    <section className="bg-canvas py-16 px-4 sm:px-6">
+    <section id="process" className="bg-canvas py-16 px-4 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">How It Works</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
           서비스 이용 절차
         </h2>
 
-        <div ref={gridRef} className="mt-10 grid grid-cols-2 gap-3">
+        <div ref={gridRef} className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
           {steps.map((s, i) => (
             <div
               key={s.no}

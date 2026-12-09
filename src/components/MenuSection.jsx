@@ -42,11 +42,11 @@ function MenuIconButton({ item, active, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="shrink-0 flex flex-col items-center gap-1 w-[52px]"
+      className="shrink-0 flex flex-col items-center gap-1 w-[52px] md:w-full md:rounded-card md:bg-canvas md:border md:border-mute/20 md:p-4 md:gap-2"
     >
       <span
         className={
-          'h-10 w-10 rounded-full text-xl flex items-center justify-center border-2 transition-colors ' +
+          'h-10 w-10 rounded-full text-xl flex items-center justify-center border-2 transition-colors md:h-14 md:w-14 md:text-3xl ' +
           (active ? 'bg-primary/10 border-primary' : 'bg-canvas border-mute/20')
         }
       >
@@ -61,7 +61,7 @@ export default function MenuSection() {
   const [openKey, setOpenKey] = useState(null)
 
   return (
-    <section className="bg-canvas-soft py-16 px-4 sm:px-6">
+    <section id="menu" className="bg-canvas-soft py-16 px-4 sm:px-6 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Menu</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
@@ -73,7 +73,7 @@ export default function MenuSection() {
 
         <p className="mt-8 text-ink font-bold text-sm">베스트 메뉴</p>
         <p className="mt-1 text-body text-xs">아이콘을 탭하면 트럭 사진과 단가를 볼 수 있어요</p>
-        <div className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar md:grid md:grid-cols-3 lg:grid-cols-6 md:gap-3 md:overflow-visible">
           {bestMenus.map((item) => (
             <MenuIconButton
               key={item.key}
@@ -87,9 +87,9 @@ export default function MenuSection() {
         {openKey && (() => {
           const item = bestMenus.find((m) => m.key === openKey)
           return (
-            <div className="mt-3 rounded-card border border-primary/30 bg-canvas p-4">
-              <PhotoSlot label="트럭 사진" src={item.truckPhoto} />
-              <p className="mt-3 text-primary font-extrabold text-sm">{item.name} · {item.price}</p>
+            <div className="mt-3 rounded-card border border-primary/30 bg-canvas p-4 md:flex md:items-center md:gap-6">
+              <div className="md:w-1/2"><PhotoSlot label="트럭 사진" src={item.truckPhoto} /></div>
+              <p className="mt-3 text-primary font-extrabold text-sm md:mt-0 md:text-lg">{item.name} · {item.price}</p>
             </div>
           )
         })()}
@@ -107,9 +107,9 @@ export default function MenuSection() {
         </div>
 
         <p className="mt-8 text-ink font-bold text-sm">대표 군부대 행사 추천메뉴</p>
-        <div className="mt-3 rounded-card bg-canvas border border-mute/20 divide-y divide-mute/20 overflow-hidden">
+        <div className="mt-3 rounded-card bg-canvas border border-mute/20 divide-y divide-mute/20 overflow-hidden md:grid md:grid-cols-2 md:gap-3 md:divide-y-0 md:border-0 md:bg-transparent md:overflow-visible">
           {eventMenus.map((e) => (
-            <div key={e.event} className="p-4">
+            <div key={e.event} className="p-4 md:rounded-card md:border md:border-mute/20 md:bg-canvas">
               <p className="text-ink font-bold text-sm">{e.event}</p>
               <p className="mt-1.5 text-body text-sm leading-relaxed">{e.items.join(' · ')}</p>
             </div>
