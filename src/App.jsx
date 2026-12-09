@@ -1,5 +1,6 @@
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import GameSection from './components/GameSection.jsx'
 import ReviewSection from './components/ReviewSection.jsx'
 import ProblemSection from './components/ProblemSection.jsx'
 import WhySection from './components/WhySection.jsx'
@@ -15,6 +16,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <GameSection />
         <ProblemSection />
         <ReviewSection />
         <WhySection />
