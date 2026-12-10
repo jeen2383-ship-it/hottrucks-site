@@ -8,13 +8,13 @@ const career = [
 
 export default function TrustSection() {
   return (
-    <section id="founder" className="bg-canvas py-16 px-4 sm:px-6 lg:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="founder" className="bg-canvas py-14 px-4 sm:px-6 lg:py-20">
+      <div className="mx-auto max-w-[960px]">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Why Trust Us</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
-          10년간 군 복무한
+          10년 군 복무 노하우로
           <br />
-          노하우를 담아낸 서비스입니다
+          어떤 행사든 책임지고 운영합니다
         </h2>
 
         <div className="mt-8 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
@@ -25,11 +25,11 @@ export default function TrustSection() {
             </div>
 
             <blockquote className="mt-4 text-body text-sm leading-relaxed text-center lg:text-left lg:text-base">
-              "제가 사랑했던 군 조직이 더 행복한 공간이 될 수 있기를,
+              "제가 사랑했던 군 조직에서 시작해,
               <br className="hidden lg:block" />
-              그리고 그곳에서 더 많은 추억을 쌓을 수 있기를 바라며
+              이제는 더 많은 분들의 행사가
               <br className="hidden lg:block" />
-              이 서비스를 기획하였습니다."
+              더 즐거운 추억이 되도록 돕겠습니다."
             </blockquote>
           </div>
 

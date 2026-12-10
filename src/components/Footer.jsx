@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="bg-canvas py-10 px-4 sm:px-6 border-t border-mute/20">
-      <div className="mx-auto max-w-6xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <div className="mx-auto max-w-[960px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
         <div className="flex items-center gap-2">
           <img src="/hottrucks-icon.webp" alt="HOTTRUCKS" className="h-8 w-8 object-contain" />
           <span className="text-ink font-extrabold tracking-tight">HOTTRUCKS</span>
@@ -13,7 +13,7 @@ export default function Footer() {
           <p>이메일 <a href="mailto:gogohottrucks@gmail.com" className="text-ink font-semibold">gogohottrucks@gmail.com</a></p>
         </div>
       </div>
-      <p className="mx-auto max-w-6xl mt-6 text-mute text-xs">
+      <p className="mx-auto max-w-[960px] mt-6 text-mute text-xs">
         © {new Date().getFullYear()} HOTTRUCKS. All rights reserved.
       </p>
     </footer>

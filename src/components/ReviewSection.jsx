@@ -67,7 +67,7 @@ function ReviewCard({ r }) {
     <div
       ref={ref}
       className={
-        'shrink-0 snap-center w-[78%] sm:w-[62%] lg:w-[32%] xl:w-[24%] transition-all duration-700 ease-out ' +
+        'shrink-0 snap-center w-[78%] sm:w-[62%] lg:w-[40%] transition-all duration-700 ease-out ' +
         (visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8')
       }
     >
@@ -104,11 +104,11 @@ export default function ReviewSection() {
   }
 
   return (
-    <section id="review" className="bg-canvas py-16 px-4 sm:px-6 lg:py-24 overflow-hidden">
-      <div className="mx-auto max-w-6xl">
+    <section id="review" className="bg-canvas py-14 px-4 sm:px-6 lg:py-20 overflow-hidden">
+      <div className="mx-auto max-w-[960px]">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Review</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
-          후기를 확인해보세요!
+          군부대 행사 후기를 확인해보세요!
         </h2>
       </div>
 

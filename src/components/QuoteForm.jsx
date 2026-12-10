@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // ntfy.sh 알림 토픽 (진이 ntfy 앱에서 구독해야 하는 이름과 동일해야 함)
 const NTFY_TOPIC = 'hottrucks-quote-ajpnpub56e'
 
+const SERVICES = ['푸드트럭', '커피차·간식차', '마술·버블쇼', '포토부스']
+
 const initialForm = {
+  services: [],
   region: '',
   position: '',
   contact: '',
@@ -15,6 +18,19 @@ export default function QuoteForm() {
   const [form, setForm] = useState(initialForm)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+  const [memo, setMemo] = useState(() => (typeof window !== 'undefined' ? window.__hotdogMemo || '' : ''))
+
+  useEffect(() => {
+    const on = (e) => setMemo(e.detail || '')
+    window.addEventListener('hotdog-memo', on)
+    return () => window.removeEventListener('hotdog-memo', on)
+  }, [])
+
+  const toggleService = (s) =>
+    setForm((f) => ({
+      ...f,
+      services: f.services.includes(s) ? f.services.filter((x) => x !== s) : [...f.services, s],
+    }))
 
   const handleChange = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }))
@@ -39,6 +55,8 @@ export default function QuoteForm() {
         },
         body:
           `새 견적 신청이 들어왔어요!\n` +
+          (memo ? `만든 메뉴: ${memo}\n` : '') +
+          `관심서비스: ${form.services.length ? form.services.join(', ') : '(미선택)'}\n` +
           `지역: ${form.region}\n` +
           `직책: ${form.position}\n` +
           `연락처: ${form.contact}\n` +
@@ -78,8 +96,8 @@ export default function QuoteForm() {
   }
 
   return (
-    <section id="quote-form" className="bg-canvas-soft py-16 px-4 sm:px-6 lg:py-24">
-      <div className="mx-auto max-w-xl lg:max-w-6xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+    <section id="quote-form" className="bg-canvas-soft py-14 px-4 sm:px-6 lg:py-20">
+      <div className="mx-auto max-w-xl lg:max-w-[960px] lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
         <div>
           <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Get a Quote</span>
           <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
@@ -91,11 +109,38 @@ export default function QuoteForm() {
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-3 lg:mt-0">
+          {memo && (
+            <p className="rounded-card bg-primary/10 text-primary text-sm font-bold px-4 py-3">
+              🌭 내가 만든 메뉴: {memo}
+            </p>
+          )}
+          <div>
+            <p className="text-ink text-sm font-bold">어떤 서비스가 궁금하세요? (복수 선택)</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {SERVICES.map((s) => {
+                const on = form.services.includes(s)
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => toggleService(s)}
+                    className={
+                      'rounded-pill border px-3.5 py-2 text-sm font-bold transition-colors ' +
+                      (on ? 'bg-primary border-primary text-white' : 'bg-canvas border-mute/30 text-ink')
+                    }
+                  >
+                    {s}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
           <input
             type="text"
             value={form.region}
             onChange={handleChange('region')}
-            placeholder="지역 및 사단 (예: 강원도 인제군 00사단)"
+            placeholder="행사 지역 (예: 경기도 수원시)"
             className="w-full rounded-card bg-canvas border border-mute/30 text-ink placeholder-mute px-4 py-3.5 text-base focus:outline-none focus:border-primary"
           />
 
@@ -103,7 +148,7 @@ export default function QuoteForm() {
             type="text"
             value={form.position}
             onChange={handleChange('position')}
-            placeholder="직책 (예: 인사과장)"
+            placeholder="소속 및 직책 (예: 00어린이집 원장)"
             className="w-full rounded-card bg-canvas border border-mute/30 text-ink placeholder-mute px-4 py-3.5 text-base focus:outline-none focus:border-primary"
           />
 
@@ -119,7 +164,7 @@ export default function QuoteForm() {
             type="text"
             value={form.eventType}
             onChange={handleChange('eventType')}
-            placeholder="행사 형태 (예: 부대개방행사)"
+            placeholder="행사 형태 (예: 어린이날 행사, 부대개방행사)"
             className="w-full rounded-card bg-canvas border border-mute/30 text-ink placeholder-mute px-4 py-3.5 text-base focus:outline-none focus:border-primary"
           />
 

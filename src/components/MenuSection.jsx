@@ -10,10 +10,10 @@ const bestMenus = [
 ]
 
 const eventMenus = [
-  { event: '부대개방행사', items: ['커피차', '간식차', '츄러스', '닭강정', '분식'] },
-  { event: '체육대회', items: ['커피차', '간식차', '츄러스', '아이스크림', '닭강정', '닭꼬치', '분식'] },
-  { event: '각종 훈련', items: ['커피차', '간식차', '아이스크림', '분식'] },
-  { event: '지휘관 이취임식, 신병교육대 입퇴소식', items: ['커피차', '간식차', '디저트류'] },
+  { event: '부대개방행사 · 체육대회', items: ['커피차', '간식차', '츄러스', '닭강정', '닭꼬치', '분식'] },
+  { event: '각종 훈련 · 이취임식', items: ['커피차', '간식차', '아이스크림', '디저트류'] },
+  { event: '어린이날 · 부모참여수업', items: ['츄러스', '간식차', '마술·버블쇼', '포토부스'] },
+  { event: '어버이날 · 노인의 날 · 장애인의 날', items: ['커피차', '간식차', '마술쇼(참여형)', '포토부스'] },
 ]
 
 const otherMenus = [
@@ -61,14 +61,14 @@ export default function MenuSection() {
   const [openKey, setOpenKey] = useState(null)
 
   return (
-    <section id="menu" className="bg-canvas-soft py-16 px-4 sm:px-6 lg:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="menu" className="bg-canvas-soft py-14 px-4 sm:px-6 lg:py-20">
+      <div className="mx-auto max-w-[960px]">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">Menu</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
-          여러분이 찾는 모든 메뉴가 가능합니다
+          푸드트럭 메뉴, 다 준비돼 있어요
         </h2>
         <p className="mt-4 text-body text-sm sm:text-base leading-relaxed max-w-2xl">
-          각 부대별 장병 선호도에 따른 메뉴를 말씀해주세요!
+          원하는 메뉴를 말씀해주세요. 행사 대상에 맞춰 준비해 드립니다!
         </p>
 
         <p className="mt-8 text-ink font-bold text-sm">베스트 메뉴</p>
@@ -106,7 +106,7 @@ export default function MenuSection() {
           ))}
         </div>
 
-        <p className="mt-8 text-ink font-bold text-sm">대표 군부대 행사 추천메뉴</p>
+        <p className="mt-8 text-ink font-bold text-sm">대표 행사별 추천 구성</p>
         <div className="mt-3 rounded-card bg-canvas border border-mute/20 divide-y divide-mute/20 overflow-hidden md:grid md:grid-cols-2 md:gap-3 md:divide-y-0 md:border-0 md:bg-transparent md:overflow-visible">
           {eventMenus.map((e) => (
             <div key={e.event} className="p-4 md:rounded-card md:border md:border-mute/20 md:bg-canvas">

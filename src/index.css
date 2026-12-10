@@ -9,14 +9,14 @@ html {
 
 body {
   font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  background-color: #ffffff;
-  color: #161211;
+  background-color: #2C99D6;
+  color: #14202B;
   min-width: 320px;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: #D91E24;
+  background-color: #EB2F33;
   color: #ffffff;
 }
 
@@ -26,4 +26,34 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+.floaty { animation: floaty 3.2s ease-in-out infinite; }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-16px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pop, .pop-s {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pop * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--sw, 2px);
 }

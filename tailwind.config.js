@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#D91E24',
-        'primary-dark': '#A5151A',
-        ink: '#161211',
-        'ink-soft': '#241E1C',
-        canvas: '#FFFFFF',
-        'canvas-soft': '#F6F1EE',
-        body: '#6B6663',
-        mute: '#B8ACA6',
+        primary: '#EB2F33',
+        'primary-dark': '#C61F23',
+        sky: '#2C99D6',
+        ink: '#14202B',
+        'ink-soft': '#22303C',
+        canvas: '#F8FAFC',
+        'canvas-soft': '#E6F0F8',
+        body: '#4F6272',
+        mute: '#9AAAB8',
       },
       fontFamily: {
         sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],

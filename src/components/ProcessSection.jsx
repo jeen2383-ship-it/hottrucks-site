@@ -28,8 +28,8 @@ export default function ProcessSection() {
   }, [])
 
   return (
-    <section id="process" className="bg-canvas py-16 px-4 sm:px-6 lg:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="process" className="bg-canvas py-14 px-4 sm:px-6 lg:py-20">
+      <div className="mx-auto max-w-[960px]">
         <span className="text-primary text-xs font-extrabold tracking-widest uppercase">How It Works</span>
         <h2 className="mt-2 text-ink font-extrabold text-2xl sm:text-4xl leading-tight">
           서비스 이용 절차
@@ -54,7 +54,7 @@ export default function ProcessSection() {
         </div>
 
         <p className="mt-6 text-body text-sm leading-relaxed text-center">
-          출입 신청 · 식중독 예방 교육 · 필요 서류 처리 등 행정 절차는
+          견적서·서류 준비부터 현장 운영, 결과보고까지
           <br />
           핫트럭스가 전적으로 담당합니다.
         </p>

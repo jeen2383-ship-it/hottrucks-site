@@ -1,49 +1,66 @@
+const ticker = ['🌭 푸드트럭', '☕ 커피차·간식차', '🪄 마술·버블쇼', '📸 포토부스', '🎈 풍선 장식', '🍿 간식차']
+
 export default function Hero() {
-  const scrollToForm = (e) => {
+  const go = (id) => (e) => {
     e.preventDefault()
-    document.getElementById('quote-form')?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <section id="top" className="relative bg-canvas pt-28 pb-16 px-4 sm:px-6 lg:pt-36 lg:pb-24 overflow-hidden">
-      <div className="relative mx-auto max-w-6xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-14">
+    <section id="top" className="relative bg-canvas pt-10 sm:pt-12 overflow-hidden">
+      <div className="relative px-5 sm:px-8 sm:grid sm:grid-cols-2 sm:items-center sm:gap-8">
         <div>
-          <h1 className="text-ink font-extrabold tracking-tight text-[2.3rem] leading-[1.25] sm:text-6xl sm:leading-[1.15]">
-            부대 예산 걱정 없이
+          <span className="inline-block rounded-pill bg-primary/10 text-primary text-xs font-extrabold px-3 py-1.5">
+            행사 원스톱 파트너 · 핫트럭스
+          </span>
+          <h1 className="mt-4 text-ink font-extrabold tracking-tight text-[2.2rem] leading-[1.2] sm:text-5xl sm:leading-[1.15]">
+            먹고, 보고, 찍고
             <br />
-            푸드트럭, <span className="text-primary">원스톱</span> 매칭
+            행사는 <span className="text-primary">핫트럭스</span> 하나로
           </h1>
-
-          <p className="mt-5 text-body text-base sm:text-lg leading-relaxed max-w-xl">
-            군부대 훈련·행사·기념일, 어떤 곳이든 출장비 없이
-          </p>
-          <p className="mt-1 text-body text-base sm:text-lg leading-relaxed max-w-xl">
-            행사 취지에 맞는 푸드트럭을 매칭해 드립니다.
+          <p className="mt-4 text-body text-base sm:text-lg leading-relaxed">
+            푸드트럭 · 커피차 · 마술/버블쇼 · 포토부스.
+            <br />
+            견적부터 행정 서류까지 한 번에 맞춰드려요.
           </p>
 
-          <div className="mt-6 hidden lg:flex">
+          <div className="mt-6 flex flex-wrap gap-2.5">
             <a
               href="#quote-form"
-              onClick={scrollToForm}
-              className="inline-block rounded-pill bg-primary text-white text-center font-bold px-7 py-4 shadow-soft active:scale-95 transition-transform"
+              onClick={go('quote-form')}
+              className="inline-block rounded-pill bg-primary text-white text-center font-bold px-6 py-3.5 shadow-soft active:scale-95 hover:-translate-y-0.5 transition-transform"
             >
               30초 만에 무료 견적 받기
+            </a>
+            <a
+              href="#game"
+              onClick={go('game')}
+              className="inline-block rounded-pill bg-ink text-white text-center font-bold px-6 py-3.5 active:scale-95 hover:-translate-y-0.5 transition-transform"
+            >
+              🎮 게임 한 판 하고 가기
             </a>
           </div>
         </div>
 
-        <div className="mt-6 rounded-card overflow-hidden lg:mt-0">
-          <img src="/hero-truck.webp" alt="핫트럭스 푸드트럭" className="w-full h-auto object-cover" />
+        <div className="relative mt-6 sm:mt-0">
+          <img src="/hero-truck.webp" alt="핫트럭스 푸드트럭" className="w-full h-auto object-cover rounded-card" />
+          <span className="floaty absolute -top-1 right-2 text-4xl select-none">🪄</span>
+          <span className="floaty absolute bottom-3 left-1 text-3xl select-none" style={{ animationDelay: '0.8s' }}>📸</span>
         </div>
+      </div>
 
-        <div className="mt-6 flex justify-center lg:hidden">
-          <a
-            href="#quote-form"
-            onClick={scrollToForm}
-            className="inline-block rounded-pill bg-primary text-white text-center font-bold px-7 py-4 shadow-soft active:scale-95 transition-transform"
-          >
-            30초 만에 무료 견적 받기
-          </a>
+      <div className="mt-8 bg-primary text-white overflow-hidden py-3">
+        <div className="marquee-track">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0 items-center">
+              {ticker.concat(ticker).map((t, i) => (
+                <span key={k + '-' + i} className="mx-5 text-sm font-extrabold whitespace-nowrap">
+                  {t}
+                  <span className="ml-10 opacity-60">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>
